@@ -1,0 +1,193 @@
+/* =========================================================================
+   CyberStudy — Yangi tab sahifasi
+   ========================================================================= */
+:root {
+  --accent: #7c5cff;
+  --accent-2: #23d5ff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  background: #0b0d13;
+  color: #eef0f6;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Animatsiyali fon ---- */
+.bg { position: fixed; inset: 0; overflow: hidden; z-index: 0; }
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.55;
+  animation: float 18s ease-in-out infinite;
+}
+.orb-1 { width: 480px; height: 480px; background: #7c5cff; top: -120px; left: -80px; }
+.orb-2 { width: 420px; height: 420px; background: #23d5ff; bottom: -140px; right: -60px; animation-delay: -6s; }
+.orb-3 { width: 360px; height: 360px; background: #ff5ca8; top: 40%; left: 55%; opacity: 0.32; animation-delay: -11s; }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.08); }
+  66% { transform: translate(-30px, 25px) scale(0.95); }
+}
+.grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 75%);
+}
+
+/* ---- Asosiy ---- */
+.wrap {
+  position: relative; z-index: 1;
+  height: 100%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 24px;
+}
+.top { width: 100%; max-width: 720px; padding-top: 28px; display: flex; justify-content: center; }
+.logo { display: flex; align-items: center; gap: 10px; }
+.logo-text { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; opacity: 0.92; }
+.logo-text b { background: linear-gradient(135deg, #7c5cff, #23d5ff); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800; }
+
+.hero { margin-top: 11vh; text-align: center; animation: rise 0.7s cubic-bezier(0.22,1,0.36,1); }
+.clock {
+  font-size: 78px; font-weight: 200; letter-spacing: -0.03em; line-height: 1;
+  background: linear-gradient(180deg, #fff, #b9bed0);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.greeting { margin-top: 10px; font-size: 17px; color: #9aa0b0; font-weight: 400; }
+
+/* ---- Qidiruv ---- */
+.search {
+  margin-top: 38px;
+  width: 100%; max-width: 620px;
+  display: flex; align-items: center; gap: 10px;
+  height: 58px;
+  padding: 0 8px 0 20px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 30px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 50px rgba(0,0,0,0.35);
+  transition: border 0.2s, box-shadow 0.2s, transform 0.2s;
+  animation: rise 0.7s 0.05s cubic-bezier(0.22,1,0.36,1) backwards;
+}
+.search:focus-within {
+  border-color: rgba(124,92,255,0.6);
+  box-shadow: 0 12px 60px rgba(124,92,255,0.3);
+  transform: translateY(-1px);
+}
+.s-ico { color: #8b91a3; display: flex; flex-shrink: 0; }
+.search:focus-within .s-ico { color: var(--accent); }
+#q {
+  flex: 1; height: 100%;
+  background: none; border: none; outline: none;
+  color: #eef0f6; font-size: 16.5px;
+}
+#q::placeholder { color: #6b7184; }
+.go {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: none; cursor: pointer;
+  background: linear-gradient(135deg, #7c5cff, #23d5ff);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(124,92,255,0.4);
+}
+.go:hover { transform: scale(1.07); }
+.go:active { transform: scale(0.94); }
+
+/* ---- Tez havolalar ---- */
+.shortcuts {
+  margin-top: 46px;
+  width: 100%; max-width: 640px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 14px;
+  animation: rise 0.7s 0.1s cubic-bezier(0.22,1,0.36,1) backwards;
+}
+.tile {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 18px 8px 14px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  text-decoration: none; color: inherit;
+  transition: background 0.18s, transform 0.18s, border 0.18s;
+  position: relative;
+}
+.tile:hover { background: rgba(255,255,255,0.09); transform: translateY(-3px); border-color: rgba(255,255,255,0.12); }
+.tile .ic {
+  width: 46px; height: 46px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; font-weight: 700; color: #fff;
+  background-size: cover; background-position: center;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+}
+.tile .lbl { font-size: 12.5px; color: #c3c8d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 88px; }
+.tile .rm {
+  position: absolute; top: 6px; right: 6px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: rgba(0,0,0,0.5); color: #fff; border: none; cursor: pointer;
+  display: none; align-items: center; justify-content: center; font-size: 13px; line-height: 1;
+}
+.tile:hover .rm { display: flex; }
+.tile.add .ic { background: rgba(255,255,255,0.07); color: #8b91a3; border: 1px dashed rgba(255,255,255,0.2); }
+
+/* ---- Footer ---- */
+.foot {
+  position: fixed; bottom: 20px; left: 0; right: 0; z-index: 1;
+  text-align: center; font-size: 12.5px; color: #5a6072;
+  display: flex; gap: 8px; justify-content: center;
+}
+.foot .dot { opacity: 0.5; }
+
+/* ---- Modal ---- */
+.modal { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); }
+.modal-card {
+  width: 360px; padding: 24px;
+  background: #14161f; border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  animation: rise 0.25s cubic-bezier(0.22,1,0.36,1);
+}
+.modal-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 16px; }
+.modal-card input {
+  width: 100%; height: 42px; margin-bottom: 10px;
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px; padding: 0 14px; color: #eef0f6; font-size: 14px; outline: none;
+}
+.modal-card input:focus { border-color: var(--accent); }
+.modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 8px; }
+.btn { height: 38px; padding: 0 18px; border-radius: 10px; border: none; cursor: pointer; font-size: 13.5px; font-weight: 500; }
+.btn.ghost { background: rgba(255,255,255,0.06); color: #c3c8d6; }
+.btn.ghost:hover { background: rgba(255,255,255,0.1); }
+.btn.primary { background: linear-gradient(135deg, #7c5cff, #23d5ff); color: #fff; }
+.btn.primary:hover { filter: brightness(1.08); }
+
+.hidden { display: none !important; }
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---- Yorug' mavzuga moslashuv ---- */
+@media (prefers-color-scheme: light) {
+  body { background: #eef0f6; color: #1a1d28; }
+  .orb { opacity: 0.35; }
+  .clock { background: linear-gradient(180deg, #1a1d28, #5a6172); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .greeting { color: #5a6172; }
+  .search { background: rgba(255,255,255,0.7); border-color: rgba(10,12,30,0.08); }
+  #q { color: #1a1d28; }
+  #q::placeholder { color: #8b91a3; }
+  .tile { background: rgba(255,255,255,0.6); border-color: rgba(10,12,30,0.06); }
+  .tile:hover { background: rgba(255,255,255,0.9); }
+  .tile .lbl { color: #3a3f4d; }
+  .grid { background-image: linear-gradient(rgba(10,12,30,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(10,12,30,0.03) 1px, transparent 1px); }
+  .modal-card { background: #fff; border-color: rgba(10,12,30,0.08); }
+  .modal-card input { background: rgba(10,12,30,0.04); border-color: rgba(10,12,30,0.1); color: #1a1d28; }
+}

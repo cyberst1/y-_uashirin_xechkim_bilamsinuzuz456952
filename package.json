@@ -1,0 +1,41 @@
+{
+  "name": "cyberstudy",
+  "version": "1.0.0",
+  "description": "CyberStudy — Chromium asosidagi zamonaviy, minimalistik brauzer",
+  "main": "main.js",
+  "author": "CyberStudy",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.cyberstudy.browser",
+    "productName": "CyberStudy",
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Network"
+    },
+    "win": {
+      "target": ["nsis"]
+    },
+    "mac": {
+      "target": ["dmg"],
+      "category": "public.app-category.utilities"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.0"
+  }
+}
